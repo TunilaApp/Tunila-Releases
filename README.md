@@ -8,18 +8,29 @@
 
 لینک اشتراکت را اضافه کن، سرورت را انتخاب کن و وصل شو.
 
-**[دریافت اندروید](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.18-android-preview)** · **[دریافت نسخهٔ ویندوز](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.16-preview)** · [راهنمای استفاده](SUPPORT.md) · [تغییرات](CHANGELOG.md) · [گزارش مشکل](https://github.com/TunilaApp/Tunila-Releases/issues)
+**[دانلود و جزئیات نسخهٔ جدید](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.24-beta.1)** · [راهنمای استفاده](SUPPORT.md) · [گزارش مشکل](https://github.com/TunilaApp/Tunila-Releases/issues)
 
-## دانلود
+## دانلود نسخهٔ ۰٫۷٫۲۴ بتا
 
-| سیستم | نسخه | دریافت |
-| :--- | :--- | :--- |
-| Windows · x64 | **۰٫۷٫۱۶ آزمایشی** | [نصب‌کنندهٔ EXE](https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.16-preview/Tunila-Setup-0.7.16-dev-win-x64.exe) |
-| Android · ARM64 / ARMv7 / x86_64 | **۰٫۷٫۱۸ آزمایشی** | [APK امضاشده](https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.18-android-preview/Tunila-0.7.18-android.apk) |
+سیستم‌عاملت را انتخاب کن. دکمه‌های زیر مستقیماً فایل نصب را دانلود می‌کنند.
 
-[وضعیت سایر معماری‌ها](DOWNLOADS.md) · [همهٔ انتشارها](https://github.com/TunilaApp/Tunila-Releases/releases)
+<table>
+<tr><th align="right">سیستم‌عامل</th><th align="center">فایل نصب</th><th align="right">کدام را انتخاب کنم؟</th></tr>
+<tr><td><strong>Android</strong><br>اندروید ۸ و بالاتر<br><sub>۰٫۷٫۲۴ بتا · APK امضاشده</sub></td><td align="center">
+<a href="https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.24-beta.1/Tunila-0.7.24-beta.1-android-arm64.apk"><img src="assets/downloads/android-arm64.svg" width="280" alt="دانلود Android ARM64 — پیشنهاد برای گوشی‌های جدید"></a><br>
+<a href="https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.24-beta.1/Tunila-0.7.24-beta.1-android-armv7.apk"><img src="assets/downloads/android-armv7.svg" width="280" alt="دانلود Android ARMv7 — گوشی‌های ۳۲ بیتی"></a><br>
+<a href="https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.24-beta.1/Tunila-0.7.24-beta.1-android-x86_64.apk"><img src="assets/downloads/android-x64.svg" width="280" alt="دانلود Android x86_64 — شبیه‌سازهای سازگار"></a>
+</td><td><strong>ARM64</strong>: بیشتر گوشی‌های جدید؛ از جمله Galaxy S25 Ultra.<br><br><strong>ARMv7</strong>: گوشی با اندروید ۳۲ بیتی.<br><br><strong>x86_64</strong>: شبیه‌ساز یا دستگاه با این معماری.</td></tr>
+<tr><td><strong>Windows</strong><br>نسخهٔ ۶۴ بیتی<br><sub>۰٫۷٫۲۴ بتا · نصب‌کنندهٔ EXE</sub></td><td align="center">
+<a href="https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.24-beta.1/Tunila-Setup-0.7.24-beta.1-win-x64.exe"><img src="assets/downloads/windows-x64.svg" width="280" alt="دانلود نصب‌کننده Windows x64"></a>
+</td><td>برای کامپیوتر با ویندوز x64.<br>نصب‌کننده فعلاً گواهی تجاری ندارد.<br>Windows x86 و ARM64 در این نسخه به‌روز نشده‌اند.</td></tr>
+</table>
 
-> **ویندوز:** این نسخه آزمایشی و بدون امضای دیجیتال است. ارتقا از ۰٫۷٫۵ ممکن است متوقف شود؛ [جزئیات مشکل نصب](SUPPORT.md) را بخوان.
+**ارتقای اندروید:** فایل جدید را روی نسخهٔ قبلی نصب کن؛ نیازی به حذف برنامه نیست. امضای انتشار و شناسهٔ برنامه حفظ شده‌اند.
+
+[تغییرات و نتیجهٔ آزمون‌ها](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.24-beta.1) · [بررسی صحت دانلود — SHA256SUMS](https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.24-beta.1/SHA256SUMS) · [راهنمای معماری‌ها](DOWNLOADS.md)
+
+> این نسخه برای تست است. چهار آزمون اجرایی روی شبیه‌ساز اندروید ۱۴ موفق بوده‌اند؛ سازگاری همهٔ گوشی‌ها، شبکه‌ها و پروتکل‌ها هنوز تأیید نشده است. جزئیات محدودیت‌ها در صفحهٔ انتشار آمده است.
 
 ## شروع استفاده
 
@@ -29,7 +40,7 @@
 
 هر اشتراک لیست خودش را دارد. کانفیگ‌های تکی در «دیفالت» می‌مانند.
 
-اندروید ۸ یا بالاتر و Android System WebView به‌روز لازم است. مجوز VPN خود اندروید هنگام اولین اتصال نمایش داده می‌شود. [امکانات و محدودهٔ نسخهٔ اندروید](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.18-android-preview)
+اندروید ۸ یا بالاتر و Android System WebView به‌روز لازم است. مجوز VPN خود اندروید هنگام اولین اتصال نمایش داده می‌شود. [امکانات و محدودهٔ نسخهٔ اندروید](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.24-beta.1)
 
 ## امکانات نسخهٔ ویندوز
 
