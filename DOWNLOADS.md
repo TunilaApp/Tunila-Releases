@@ -6,7 +6,7 @@
 
 | سیستم و معماری | نسخه | وضعیت |
 | :--- | :--- | :--- |
-| Windows x64 | ۰٫۷٫۳۳ بتا | ساخته شده؛ بارگذاری در گیت‌هاب کامل نشده. [نسخهٔ قابل دانلود قبلی ۰٫۷٫۲۶](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.26-beta.1) |
+| Windows x64 | ۰٫۷٫۴۶ بتا | [دانلود نصب‌کننده](https://github.com/TunilaApp/Tunila-Releases/releases/download/v0.7.46-beta.1/Tunila-Setup-0.7.46-beta.1-win-x64.exe) |
 | Android ARM64 | ۰٫۷٫۴۶ بتا | APK امضاشده؛ مناسب بیشتر گوشی‌های جدید |
 | Android ARMv7 | ۰٫۷٫۴۶ بتا | APK امضاشده؛ اندروید ۳۲ بیتی |
 | Android x86_64 | ۰٫۷٫۴۶ بتا | APK امضاشده؛ شبیه‌سازهای سازگار |
@@ -24,9 +24,9 @@
 ## آزمون‌ها
 
 - اندروید ۰٫۷٫۴۶: آزمون صف گزارش، ارسال مجدد، لغو رضایت و کد پیگیری؛ اشتراک، ذخیره‌سازی، تونل TCP/UDP، بازیابی اتصال و تعویض سرور روی شبیه‌ساز؛ بررسی امضای هر سه APK.
-- ویندوز: ۱۲ آزمون منطقی، ساخت برنامه و سرویس، هویت ارتقای MSI، نسخهٔ EXE، یکسان بودن قرارداد سرویس و رابط و هش هسته.
+- ویندوز: ۴۰ بررسی ضروری، ساخت برنامه و سرویس، هویت ارتقای MSI، نسخهٔ EXE، یکسان بودن قرارداد سرویس و رابط و هش هسته.
 - نصب و اتصال زندهٔ ویندوز در این انتشار اجرا نشده است. موفقیت آزمون‌های شبیه‌ساز نیز تضمین سازگاری همهٔ گوشی‌ها و شبکه‌ها نیست.
 
-[فایل‌ها و تغییرات اندروید ۰٫۷٫۴۶](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.46-beta.1) · [آرشیو نسخه‌ها](https://github.com/TunilaApp/Tunila-Releases/releases)
+[فایل‌ها و تغییرات ۰٫۷٫۴۶](https://github.com/TunilaApp/Tunila-Releases/releases/tag/v0.7.46-beta.1) · [آرشیو نسخه‌ها](https://github.com/TunilaApp/Tunila-Releases/releases)
 
 </div>
