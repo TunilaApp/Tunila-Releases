@@ -45,7 +45,7 @@ jobs:
               with tempfile.TemporaryDirectory() as tmp:
                   for a in r['assets']:
                       name = a['name']
-                      assert re.fullmatch(r'[w.-]+',name) and name not in ('.','..')
+                      assert re.fullmatch(r'[A-Za-z0-9._-]+',name) and name not in ('.','..')
                       assert re.fullmatch('sha256:[0-9a-f]{64}',a['digest'])
                       if name in known:
                           assert known[name]['digest'] == a['digest'] and known[name]['size'] == a['size']
