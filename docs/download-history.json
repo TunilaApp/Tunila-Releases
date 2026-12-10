@@ -1,0 +1,1103 @@
+{
+  "captured_at": "2026-12-10T18:46:18.1188126+00:00",
+  "source": "SevinEW/Tunila-Releases",
+  "releases": [
+    {
+      "tag": "v0.7.151",
+      "published_at": "2026-12-10T17:59:26Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.151-android-arm64.apk",
+          "size": 39388174,
+          "digest": "sha256:0a20c5ac658137841f324f6ce0b9b384419398e4baf5a758fc421a3605fc8dda",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-0.7.151-android-armv7.apk",
+          "size": 38679568,
+          "digest": "sha256:4343d69fc9db60c63230f7922c9f43838b1e0106bfced4a24dfd0945183c57ec",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.151-android-x86_64.apk",
+          "size": 41731083,
+          "digest": "sha256:a3b405de6cf159ee8ef37a5bd0757e97b59a9a3d1ba2545b0ce3bc814ddf1036",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.151-migration-fa.md",
+          "size": 4226,
+          "digest": "sha256:dbd903500716eb9154089b03974faf964da4b497bb8552830425ed16a578343b",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.151-SHA256SUMS.txt",
+          "size": 301,
+          "digest": "sha256:3025febdb7f78d80ff5185ad2d3f6113422cb94858374d258d7d393abca2d9be",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.151-Xray-source.zip",
+          "size": 1790049,
+          "digest": "sha256:f737a27ce8371dcd92cf8c367af08001a232f0fdde71e8014b35584fcb63c41b",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.122",
+      "published_at": "2026-12-08T13:49:19Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.122-android-arm64.apk",
+          "size": 39359166,
+          "digest": "sha256:804127c7ab60543116ab6a17474a5087a3c4e75145e3a3065a616db218dd774a",
+          "download_count": 36
+        },
+        {
+          "name": "Tunila-0.7.122-android-armv7.apk",
+          "size": 38650560,
+          "digest": "sha256:ad6483c973292576c24e25f3823eb27a4e9a2150c46bbf6db5a7659d2c9b9031",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.122-android-x86_64.apk",
+          "size": 41697979,
+          "digest": "sha256:cb92da4d20728534467420aa434bedba69d17c842d284f30843ce014f76ef401",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.122-SHA256SUMS.txt",
+          "size": 301,
+          "digest": "sha256:bab167140610a810f6663ec1d8a3a9e11de68713502442e64b2e4c5f1d849e05",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.122-migration-fa.md",
+          "size": 4208,
+          "digest": "sha256:f3a251493795772aefe01d104380bd94e4402b140a586dde7338401077757602",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.122-cover.png",
+          "size": 165597,
+          "digest": "sha256:8956b46f1f01b96e716e426eba8355496c4e759741994d004c50926455d8cb46",
+          "download_count": 5
+        },
+        {
+          "name": "Tunila-0.7.122-Xray-source.zip",
+          "size": 1785328,
+          "digest": "sha256:89125b3277202ca60b6d73f48f678bd82d7932ed81d4bb078cb8cb990d82cce1",
+          "download_count": 3
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.76",
+      "published_at": "2026-12-04T17:49:17Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.76-android-arm64.apk",
+          "size": 39067366,
+          "digest": "sha256:39f0d44a57072d2398ce08b97b1edca01e81e85aa5da77bab628fc863e000657",
+          "download_count": 37
+        },
+        {
+          "name": "Tunila-0.7.76-android-armv7.apk",
+          "size": 38371048,
+          "digest": "sha256:63f9a5e9e9d28bc6cc3180ce1976e9620978d3e1f58a246cf069534cb525ffca",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.76-android-x86_64.apk",
+          "size": 41410275,
+          "digest": "sha256:49d543323e97c6ed169b6f668d346158d1d50420edb179d375113f3cb705f0c0",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.76-migration-fa.md",
+          "size": 4264,
+          "digest": "sha256:b7b677b8adbab95d1804c2fdd1c96f9dd1e07597104eb5004914d7aabc6a7028",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.76-SHA256SUMS.txt",
+          "size": 395,
+          "digest": "sha256:3abed269d55fb0d6b7f767afe8657d8f9190c7c747addb51ea4a33bf223ed6e4",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.74",
+      "published_at": "2026-12-04T07:34:14Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.74-android-arm64.apk",
+          "size": 39050982,
+          "digest": "sha256:b99358f04a0420e935202243d99f32333524f3bd1f5cc154cb8d6addd4e3902d",
+          "download_count": 18
+        },
+        {
+          "name": "Tunila-0.7.74-android-armv7.apk",
+          "size": 38354664,
+          "digest": "sha256:3217a066539cf49d000f886d6b80e8d78af2650024fec687ddbf0b675694aada",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.74-android-x86_64.apk",
+          "size": 41393891,
+          "digest": "sha256:6a3ac60b955a6567d14a298b2efcd991a0fda68650becf4d78a78ee5a80fb523",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.74-SHA256SUMS.txt",
+          "size": 298,
+          "digest": "sha256:789d8ced184c64c0f0fe1cb234aa5f82b36c42dee767127f8141c635e24f8699",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.74-migration-fa.md",
+          "size": 4235,
+          "digest": "sha256:a1f7feb9142905ed71eceab96d453d59626c1c3b9f657fe8dd53f495b97d7845",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.52",
+      "published_at": "2026-11-27T05:02:48Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.52-android-arm64.apk",
+          "size": 36957433,
+          "digest": "sha256:8f163d39c274b71633470164aba52bfc438984a2c6073d4bb238e0ac8a0fad79",
+          "download_count": 39
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.50",
+      "published_at": "2026-11-25T23:43:54Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.50-android-arm64.apk",
+          "size": 36845843,
+          "digest": "sha256:0b00bb36b9f8811cf6fb1d4f9b8a516100a86321a54f442d8859c36762c9443b",
+          "download_count": 27
+        },
+        {
+          "name": "Tunila-0.7.50-android-armv7.apk",
+          "size": 36149523,
+          "digest": "sha256:e027bef066f8a24c61c0e3e3ddf9bc1333f244c31d8276dd5648256161da83c3",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.50-android-x86_64.apk",
+          "size": 39184659,
+          "digest": "sha256:95b3bffdce112682802ff5a1ec1a3d89fa93af6df7af63e8697ff6ecf64a7655",
+          "download_count": 3
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 298,
+          "digest": "sha256:32c4b50cbcca7f6bcfeecf0231f3638211c6fdcf437aa8fbe06197992566eb0a",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.49",
+      "published_at": "2026-11-25T23:19:21Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Tunila-0.7.49-android-arm64.apk",
+          "size": 36845837,
+          "digest": "sha256:35ca7bb1fb6fe453d6e0749357dbe7dd4cbc1a2b19f02320afbaeedfbcc72a2d",
+          "download_count": 5
+        },
+        {
+          "name": "Tunila-0.7.49-android-armv7.apk",
+          "size": 36149517,
+          "digest": "sha256:df4a2162ebf94951ca3bf5d7714543025e0f772f2fd969bf3c09075e6059d816",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.49-android-x86_64.apk",
+          "size": 39184653,
+          "digest": "sha256:489c7b94c1a66289d93145ffe849024d9d236502bff15416617e2b78daff6b6d",
+          "download_count": 2
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 298,
+          "digest": "sha256:613976058783e00baa85f312f09d3951c18e703edf5f13cb5b1303b7120cfd4b",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.48-beta.1",
+      "published_at": "2026-11-20T22:26:48Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.48-beta.1-android-arm64.apk",
+          "size": 36783701,
+          "digest": "sha256:069f2066fb55b879fb25edff97df45d9ad0006624bbecdb8c7052898579df9cf",
+          "download_count": 50
+        },
+        {
+          "name": "Tunila-0.7.48-beta.1-android-armv7.apk",
+          "size": 36087381,
+          "digest": "sha256:cffcaa4e9f8ff75ab18e27b00c2c5ff100745904f761c0437fa111a764e10d72",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.48-beta.1-android-x86_64.apk",
+          "size": 39122517,
+          "digest": "sha256:fe1be7c778390176eb06838f6bb0554660a782fef4bc8a685523510405be07ff",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:e40a998014e3c4535a4d896bc5b5f37d9a6910ddfac17e7112e8b005a78b94df",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.47-beta.1",
+      "published_at": "2026-11-19T12:42:33Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.47-beta.1-android-arm64.apk",
+          "size": 36780427,
+          "digest": "sha256:61263d3ab3f045317346574b07237a736f1075d98bac69626ca1e7cbd87131a3",
+          "download_count": 23
+        },
+        {
+          "name": "Tunila-0.7.47-beta.1-android-armv7.apk",
+          "size": 36084107,
+          "digest": "sha256:9e2d06e187ae6ad46a3593353da0b324f48b893d9edeb31bb3946f5cc1c99779",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.47-beta.1-android-x86_64.apk",
+          "size": 39123339,
+          "digest": "sha256:48c6c09bf9a513cd888d6abbee25199fbcb42e918de2a87532ae7cacc97a346b",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:5edb7ffdee6530e8d2827fd1d78577f2f6f53f98e118839b1e1e9b1da62b16e0",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.46-beta.1",
+      "published_at": "2026-11-15T20:41:54Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.46-beta.1-android-arm64.apk",
+          "size": 36780287,
+          "digest": "sha256:fef5eaa9872049c466588bfa9616b7db5be19502132804b6b1019ef51a84b66c",
+          "download_count": 19
+        },
+        {
+          "name": "Tunila-0.7.46-beta.1-android-armv7.apk",
+          "size": 36083967,
+          "digest": "sha256:3c18ecaf2d4a89444aa890f95884d5e73e8aeb0ca63fe872929011ca43080a5a",
+          "download_count": 6
+        },
+        {
+          "name": "Tunila-0.7.46-beta.1-android-x86_64.apk",
+          "size": 39119103,
+          "digest": "sha256:566ee8decf53eb7864fcc69c1382c99c357c6df9fbcbede692496e0b50f49bc2",
+          "download_count": 8
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:586280dc12a637740c4732f4110d8627cc0338e08209e3e01e1fbc6e9fd31882",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-Setup-0.7.46-beta.1-win-x64.exe",
+          "size": 219084356,
+          "digest": "sha256:53b0fe563e755372f9af9b4aafa65efaa1615653c74965275e079d7c7e1f03bd",
+          "download_count": 9
+        },
+        {
+          "name": "SHA256SUMS-Windows.txt",
+          "size": 106,
+          "digest": "sha256:2b03c0e5ac583bd1765bce28be43bfb4cc86cf461dc0aa6a9640fb5d08b1feae",
+          "download_count": 3
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.45-beta.1",
+      "published_at": "2026-11-15T19:58:41Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.45-beta.1-android-arm64.apk",
+          "size": 36744473,
+          "digest": "sha256:6e114164285b553298f2b7dc18b2393f67747b22fe0ca9a3cb18a6cf7c5a7168",
+          "download_count": 9
+        },
+        {
+          "name": "Tunila-0.7.45-beta.1-android-armv7.apk",
+          "size": 36048153,
+          "digest": "sha256:ecee04f0d9cd91e1ca575f0c007abac0458c7a8975a9282fc546efb0428248cb",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.45-beta.1-android-x86_64.apk",
+          "size": 39087385,
+          "digest": "sha256:ce89d8154f6518d67225367aeebb494fff917747263537ffcad98a5a94f8a10c",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:f4aef0d6ffbae17b7ec51bda1b0b2d0aa393a5aab1856b6f0724160786bcf877",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.44-beta.1",
+      "published_at": "2026-11-15T12:59:27Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.44-beta.1-android-arm64.apk",
+          "size": 36746785,
+          "digest": "sha256:d2f717a012c9963112cfd095edce1c339c6aec7f2aece7467ad60fcb9b094585",
+          "download_count": 5
+        },
+        {
+          "name": "Tunila-0.7.44-beta.1-android-armv7.apk",
+          "size": 36050465,
+          "digest": "sha256:11257f91a31fe1eee729a7374fe8cddcc5d4c9816cbc643db6077e5d38138cc0",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.44-beta.1-android-x86_64.apk",
+          "size": 39089697,
+          "digest": "sha256:35186de702344751482c800bd32b0b3ea125b0ecc599245e204cf780769a04b4",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:ade5335959bec6a45fb5b344b55ff6944d80925b89f24091b65395ef9388a7b6",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.43-beta.1",
+      "published_at": "2026-11-08T14:24:50Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.43-beta.1-android-arm64.apk",
+          "size": 36746880,
+          "digest": "sha256:f22adb33c698b57714735e452da4e51d0f5558477c04c5297a69d15662485e83",
+          "download_count": 5
+        },
+        {
+          "name": "Tunila-0.7.43-beta.1-android-armv7.apk",
+          "size": 36050560,
+          "digest": "sha256:303335b62a678736d74e2c511f532faf33b8d0ee4e87002e1280dca60d339072",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.43-beta.1-android-x86_64.apk",
+          "size": 39085696,
+          "digest": "sha256:73f78a9dd2aee7e6efd50931a8973371e9140abec4e96b43f31394e79cf00e65",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:101344d4511f224b5c8daa5825f43e11cd7ad4359f88840a03960b43b47360ff",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.42-beta.1",
+      "published_at": "2026-11-08T11:13:27Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.42-beta.1-android-arm64.apk",
+          "size": 36746880,
+          "digest": "sha256:0e81b6f3b389223cfc721e87b08d34e25a64d50f3a553fb1c21f850dcfa31ee1",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.42-beta.1-android-armv7.apk",
+          "size": 36046464,
+          "digest": "sha256:c6996e8b2d50d980b1aaafc73c46267c2fe2c14830c3b4a681cc12c8311fc3ae",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.42-beta.1-android-x86_64.apk",
+          "size": 39085696,
+          "digest": "sha256:b0554c2565468cafbe20d494de14ed7fb6702a78b658d0a7234da0a6187b1b53",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:7f38291bb9ae38eb93cf3682f90f1113d928ab5d413e4be647356e4528b4919a",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.41-beta.1",
+      "published_at": "2026-11-03T21:59:04Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.41-beta.1-android-arm64.apk",
+          "size": 36744055,
+          "digest": "sha256:65cae4551ce2d30d34510931cb660f42ba45f13187aa5b9302d93f850fb65119",
+          "download_count": 4
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "digest": "sha256:e6cbf4676b8df66af3af7af6acd714f398b698796785046d16df83feee10db26",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.40-beta.1",
+      "published_at": "2026-11-02T21:46:27Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.40-beta.1-android-arm64.apk",
+          "size": 36742065,
+          "digest": "sha256:bdcdadfccd33a2270fad9a53056c80e7ef180ae0dc0dae8c4baf30f0085362fb",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.40-beta.1-android-armv7.apk",
+          "size": 36045745,
+          "digest": "sha256:61ac7bcfaef0043e9683e877293c12d08bdc15e939bd3a4cc54db4307997da4c",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.40-beta.1-android-x86_64.apk",
+          "size": 39080881,
+          "digest": "sha256:a9343f46e88edc7bfed60261e364face4bf1537532509055b513be9676ec1a62",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:c5bb0e25f92c5b8d465f234cebb56441f9a9135c6a0e71c855b4406502643f36",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.39-beta.1",
+      "published_at": "2026-11-02T00:48:57Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.39-beta.1-android-arm64.apk",
+          "size": 36733872,
+          "digest": "sha256:b168f5db113dd691b9aad1c30ef7fd5fac34361ea8cd74b8c211b3a6711afef2",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.39-beta.1-android-armv7.apk",
+          "size": 36037552,
+          "digest": "sha256:cf3a0e860a50c819d44c52bb4f38b3a18ddf3b90f0a9412392b8c53dca6238e7",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.39-beta.1-android-x86_64.apk",
+          "size": 39076784,
+          "digest": "sha256:ab2fce9b8febd6d8a72cd4de58eb1a0075f957b3e447455dcc4ebe4aedf184be",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS-Android.txt",
+          "size": 319,
+          "digest": "sha256:234af348043dfc828130da4ccf15cbcce6447dedb9a97790a8582e22cc99925a",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.39-beta.1-android-arm64.zip",
+          "size": 18614200,
+          "digest": "sha256:89f93ba158e4a343969d169987c1224d4b7e13f7e1a22ae9253fd5f3f85eed9d",
+          "download_count": 7
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.33-beta.1",
+      "published_at": "2026-10-28T23:36:52Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.33-beta.1-android-arm64.apk",
+          "size": 36729982,
+          "digest": "sha256:ad9d9e467ef8a143c5f8959d395b7f7ed23eaf7ffa1fc50b011e0ca6f3b27bdd",
+          "download_count": 7
+        },
+        {
+          "name": "Tunila-0.7.33-beta.1-android-armv7.apk",
+          "size": 36029566,
+          "digest": "sha256:dd53e954ea3bf6ace416c9a21381426e3b28bc687b86b02ab288fb9ba17243f4",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.33-beta.1-android-x86_64.apk",
+          "size": 39068798,
+          "digest": "sha256:000a9ca2c189ac398a16b67ee136471b7a2f2094e2ef65516750ad5b6d1c6966",
+          "download_count": 2
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:9515bdad45e9ac4f7441bd1a6c6132c89aaca08d9ac771fddfd48a77b21881f1",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.32-beta.1",
+      "published_at": "2026-10-28T17:36:39Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.32-beta.1-android-arm64.apk",
+          "size": 36727154,
+          "digest": "sha256:e12b23f44708e94a1699945ef51adcd8261ab8a51d181ac38dd1d0c1f215189c",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-0.7.32-beta.1-android-armv7.apk",
+          "size": 36030834,
+          "digest": "sha256:42e7224186fba6ae3117bc11c5ce4a24f1e661a9dc03163d7c46f7b0bcb108f9",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.32-beta.1-android-x86_64.apk",
+          "size": 39070066,
+          "digest": "sha256:942ee08795dd3f1fbe02c6314d1276f149906234d1c0f503d01573c17ab30446",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:63afb787412e20560826ea14858845cabe9e16b0808b2f61474aad8ba3d88583",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.31-beta.1",
+      "published_at": "2026-10-28T16:20:11Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.31-beta.1-android-arm64.apk",
+          "size": 36727154,
+          "digest": "sha256:03fb9d0717ef65c006f4ef8cc835508139c479b6fdf0c2484da87d32245cb8d7",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.31-beta.1-android-armv7.apk",
+          "size": 36026738,
+          "digest": "sha256:4af9fbcf68152d6fcc6fc3590712327dcbd493496435860d4ca2cec3323c75a2",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.31-beta.1-android-x86_64.apk",
+          "size": 39065970,
+          "digest": "sha256:ca8e200458c646d9c15a90e2eea016fb3d64bafe42432b17afc6eb670268d377",
+          "download_count": 2
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:871e761497cd835f3c68ad4fcbc342d1121c8dd417e9a60a8aa02f7cec3d603a",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.30-beta.1",
+      "published_at": "2026-10-28T13:24:55Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.30-beta.1-android-arm64.apk",
+          "size": 36727159,
+          "digest": "sha256:94fdb35f8190032e844f23b04161519b4c68f9fd6879652c6bb3123e2f4f4e40",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.30-beta.1-android-armv7.apk",
+          "size": 36026743,
+          "digest": "sha256:b46f1182c3317113ed0c664f4be8d02e666f05ed73262a56c0a570bd77e5d030",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.30-beta.1-android-x86_64.apk",
+          "size": 39065975,
+          "digest": "sha256:9e31a3b3fd09ccb11f27cadee260cff72962ff2605a7fcbcbf931b583b6a9e06",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:f6531bc3dd46a50ee4c937197cd45a6edaa2e15c3f5d6a256fd5133f5bc81206",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.29-beta.1",
+      "published_at": "2026-10-28T01:49:54Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.29-beta.1-android-arm64.apk",
+          "size": 36723732,
+          "digest": "sha256:4fb10d3ea1066df760e26fb6f86a9efb718054c490b53c1e34122e9552c577c3",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.29-beta.1-android-armv7.apk",
+          "size": 36027412,
+          "digest": "sha256:8e513910ba00be1f3c03bc4644737d82dad631bf6ebf79728c33821d3fe29caf",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.29-beta.1-android-x86_64.apk",
+          "size": 39062548,
+          "digest": "sha256:d2112fd610e65da199d86e6f735e1711c35b9c59e36bbfb18415123e403fe5bb",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:a682198b0fe5f75ea53f34799109ae9aaf482e15024dc16b2757f71fc9562c74",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.28-beta.1",
+      "published_at": "2026-10-28T01:19:09Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.28-beta.1-android-arm64.apk",
+          "size": 36707595,
+          "digest": "sha256:3e094bebeb0fb9f57b3bf4ba24025fe413cb08c01dab018b27d89adc606b27e5",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-0.7.28-beta.1-android-armv7.apk",
+          "size": 36011275,
+          "digest": "sha256:ed3359aab7ea1ba6a8f76cba498a7ab668deed1d7e9fc753507f19911f6e9ec3",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.28-beta.1-android-x86_64.apk",
+          "size": 39046411,
+          "digest": "sha256:e12ee134826b9d874a8f821dae7a75de995e9b5206506c84313bb7a83ab952b5",
+          "download_count": 2
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:ab3fe8bf0eb1e5f934bf66b782dc34c8f58930feb1cf97f479455a0ae9f5fd87",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.27-beta.1",
+      "published_at": "2026-10-28T00:49:42Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.27-beta.1-android-arm64.apk",
+          "size": 36707522,
+          "digest": "sha256:a41725f7e3a93e640dd1d8208e93c3da59903eca1338f8f69af86e8e91380b94",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-0.7.27-beta.1-android-armv7.apk",
+          "size": 36007106,
+          "digest": "sha256:5ef04bc04bde90b5b5f6b5300a14809c2dc02caa26bee3a7bcf6ce8a58abcdaa",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.27-beta.1-android-x86_64.apk",
+          "size": 39046338,
+          "digest": "sha256:6a36d854cb4adf15de8658c540b03e9d0dfdbe5ccbffb3b686ca18ecc5f9fff8",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 319,
+          "digest": "sha256:aabdaecd15a97ddf9fbdb555030adc4573ec8217e4b218729384fb37dce7cf4f",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.26-beta.1",
+      "published_at": "2026-10-28T00:10:03Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.26-beta.1-win-x64.exe",
+          "size": 219010116,
+          "digest": "sha256:71f4314bebff1c4f7fc9b7868b7d78d45eaf69c0ff7b9d881d19cce3839f7c32",
+          "download_count": 5
+        },
+        {
+          "name": "Tunila-0.7.26-beta.1-android-arm64.apk",
+          "size": 36696052,
+          "digest": "sha256:c4cdb0a37773fb161b3a1cb73349d7a37808214e9fc74f084dfa6f1020219242",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-0.7.26-beta.1-android-armv7.apk",
+          "size": 35999732,
+          "digest": "sha256:87c7cf2f404701c1e5271d8f95c28a85a41dc4ebbdb7cce4fcb061543e555049",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.26-beta.1-android-x86_64.apk",
+          "size": 39038964,
+          "digest": "sha256:14d2caadb71ce7cf2ae1d32eb3909f18b6f8499a41775982aeefddf60ef8d997",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 425,
+          "digest": "sha256:e1607574239207737f94c077c57ebfea4e04b2bca3b7d21b153ada69857caadc",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.25-beta.1",
+      "published_at": "2026-10-26T18:56:56Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.25-beta.1-win-x64.exe",
+          "size": 218475076,
+          "digest": "sha256:f30830071937737b134094a8ddf0042d0627bd2279a7443e6bed8d906101dfd5",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.25-beta.1-android-arm64.apk",
+          "size": 36028474,
+          "digest": "sha256:eacdc23b4bf4ed8a916ac90ce278608b0ed6df24e0b2f351f15983d3682af2c5",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.25-beta.1-android-armv7.apk",
+          "size": 35328058,
+          "digest": "sha256:217c9cc4a9fbd97044f532885df89375ac2e4c1faa2ca66ca79d5d7d0f94e916",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.25-beta.1-android-x86_64.apk",
+          "size": 38367290,
+          "digest": "sha256:c019d57681af4736b12bd8ceb7ecdaa779f1f7c1193c252dc5ea39262672969d",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 425,
+          "digest": "sha256:133c0ac0bde5b58c462a1b72600ea6a1988d4e7476e6782366c5b75f90f2d4e9",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.24-beta.1",
+      "published_at": "2026-10-26T15:29:15Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.24-beta.1-win-x64.exe",
+          "size": 218470980,
+          "digest": "sha256:cb1cfb2903c63eb5cd8eb1c390491b8e160f69940860b500894a31e2af4600be",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-0.7.24-beta.1-android-arm64.apk",
+          "size": 36028517,
+          "digest": "sha256:08381b17ad47ab2d1d4af4a6e50890df17b452dbc4ea4577d4af29d90f57d59a",
+          "download_count": 6
+        },
+        {
+          "name": "Tunila-0.7.24-beta.1-android-armv7.apk",
+          "size": 35332197,
+          "digest": "sha256:43e69b45c684e8b47f5f225bf79febf3a96d154d4ec1777de5eeec18e6b0ac3b",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.24-beta.1-android-x86_64.apk",
+          "size": 38371429,
+          "digest": "sha256:6eabadf97cd74fb08e366e4964e3bed9fbbb48490b57087aeb2d2ee6b507157c",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 425,
+          "digest": "sha256:0aaa6036bea388d160f807c245fb78824e18f66f0ca2ba012ab62a08cdb86a78",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.22-android-beta.1",
+      "published_at": "2026-10-25T23:33:32Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.22-android-arm64.apk",
+          "size": 36010117,
+          "digest": "sha256:a42d738a2eacebebd95b86aa660f6bf21fcd573a2774cb82843ea5e0e5cb01a6",
+          "download_count": 6
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 99,
+          "digest": "sha256:3c9011c900a91c715eac228e963fa2e5627c13a00a43226930f32e8eb8001527",
+          "download_count": 1
+        },
+        {
+          "name": "ANDROID-BETA.fa.md",
+          "size": 1630,
+          "digest": "sha256:79d8ea7bdbb1fb2e49251adfda3ee11dc184f272eed2a39a428ed58dec6e1bd9",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.21-android-beta.1",
+      "published_at": "2026-10-25T22:04:30Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.21-android-arm64.apk",
+          "size": 36014562,
+          "digest": "sha256:f03c953cbd7a8752338e82e92df0e5b4116904f5a4c52dc0fcd84fdd11896126",
+          "download_count": 7
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 99,
+          "digest": "sha256:6c2dd9da367a3e929fc65f60096099cffaa561154319db694144d3b060901b46",
+          "download_count": 1
+        },
+        {
+          "name": "ANDROID-BETA.fa.md",
+          "size": 2375,
+          "digest": "sha256:e2d7b2f1fde647423dc8cb621b141f27f70aa0b6cdb8b2fe0bca5dbef97f6715",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.20-android-beta.1",
+      "published_at": "2026-10-25T20:35:44Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.20-android-arm64.apk",
+          "size": 36010559,
+          "digest": "sha256:1c15092fa06c1435451cbeedb6fffef337f746146a1e66b84f57bd934a8c76b0",
+          "download_count": 9
+        },
+        {
+          "name": "Tunila-0.7.20-android-armv7.apk",
+          "size": 35310143,
+          "digest": "sha256:5ecc57988764a3870141553c0e04aa1b52519883123ffbb34eab5a402b517369",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.20-android-x86_64.apk",
+          "size": 38349375,
+          "digest": "sha256:5739c3ac93fc426c6dbef2df593b997aec92867cb652278478b3f1d6455906e9",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 298,
+          "digest": "sha256:35fa1ed73214913cabafbc129a6c06815bbc6b3d6e5e18f84d4d9668df66f200",
+          "download_count": 1
+        },
+        {
+          "name": "ANDROID-BETA.fa.md",
+          "size": 2766,
+          "digest": "sha256:2af6f108d1d0f04f692a7aad1b76803fd2e7eb8a32543aa528d346618c7d83fc",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.19-windows-beta.1",
+      "published_at": "2026-10-25T18:54:29Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.19-beta.1-win-x64.exe.sha256",
+          "size": 106,
+          "digest": "sha256:533976261912f0afd2f5b71bd0810473f6e33aa8ff9d1fcb47dd1c3b49476342",
+          "download_count": 1
+        },
+        {
+          "name": "WINDOWS-BETA.fa.md",
+          "size": 2377,
+          "digest": "sha256:63966c7ef6b6488acdc9d32da3308c1c9759156b8792e3d0685a0923cf5aece0",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-Setup-0.7.19-beta.1-win-x64.exe",
+          "size": 218450500,
+          "digest": "sha256:d4ac7fab66ecc9b9b7d742fda4d70bc44f8473377a73498b1009f05f5ed1c5a0",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.19-android-beta.1",
+      "published_at": "2026-10-25T18:04:39Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "ANDROID-BETA.fa.md",
+          "size": 2907,
+          "digest": "sha256:4ae4810178668076ff0e75cf78bb443f4fd9ae30104725fd00e8114f276743b6",
+          "download_count": 1
+        },
+        {
+          "name": "Tunila-0.7.19-android.apk",
+          "size": 105025183,
+          "digest": "sha256:48818c93301396d5b76b72eb2d659e721794e6f5985d7bf766a9a9eb211bb2ac",
+          "download_count": 11
+        },
+        {
+          "name": "Tunila-0.7.19-android.apk.sha256",
+          "size": 93,
+          "digest": "sha256:5167d05bf581c9994d897f9e5d10ecff280c14fdf68641b205f48d3f0982abd1",
+          "download_count": 1
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.18-android-preview",
+      "published_at": "2026-10-25T15:04:13Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-0.7.18-android.apk",
+          "size": 104668380,
+          "digest": "sha256:5613f1ca83e90322e542f2fe89fca72d8a2078f57cf99af96c1a5a144ad01a24",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-0.7.18-android.apk.sha256",
+          "size": 93,
+          "digest": "sha256:6ce716ef5014071ec95aa4cace0540d664b05d7b5c8295f7509fa28c52695e13",
+          "download_count": 3
+        },
+        {
+          "name": "ANDROID-README.fa.md",
+          "size": 3407,
+          "digest": "sha256:df6dde80584ccdbb59c55b54ecddd64f40b544769e176c0caf94cfe56e93adc9",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.17-ports-preview",
+      "published_at": "2026-10-25T00:55:17Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.17-dev-win-x86.exe",
+          "size": 199692196,
+          "digest": "sha256:a0811acef1bfdc0188e9e6a5eabb2620a7314c4f228b32315a760de92951f094",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-Setup-0.7.17-dev-win-x86.exe.sha256",
+          "size": 103,
+          "digest": "sha256:1d919daacc138ac100f0b0a6ede032b2904c1d3a69b85e20ca66e530e3f389ca",
+          "download_count": 2
+        },
+        {
+          "name": "Tunila-Setup-0.7.17-dev-win-arm64.exe",
+          "size": 199633418,
+          "digest": "sha256:180837536564b29930fe057b5011e9399529cfc2cc0860acab2489a8236fd2e6",
+          "download_count": 3
+        },
+        {
+          "name": "Tunila-Setup-0.7.17-dev-win-arm64.exe.sha256",
+          "size": 105,
+          "digest": "sha256:b2ba5edd5021ae9e48d81b62c7fe7df3afed0ae3bd4ae91e7e1909037c06053d",
+          "download_count": 2
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.16-preview",
+      "published_at": "2026-10-25T00:33:04Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Tunila-Setup-0.7.16-dev-win-x64.exe",
+          "size": 218430020,
+          "digest": "sha256:3bb4f7bed3353e405db712c802793dc0ac6364321b0fd9495143d3bd79b582d3",
+          "download_count": 4
+        },
+        {
+          "name": "Tunila-Setup-0.7.16-dev-win-x64.exe.sha256",
+          "size": 103,
+          "digest": "sha256:473602d4b7c5c7b6f0dc43cb24a1228a023dae8b2f90a857f6a06976a48a704e",
+          "download_count": 2
+        }
+      ]
+    }
+  ]
+}
