@@ -43,15 +43,18 @@ function matches(release, filename) {
     asset.browser_download_url === link && Number.isSafeInteger(asset.size) && asset.size > 0 &&
     /^sha256:[0-9a-f]{64}$/.test(asset.digest));
 }
-function fillRow(row, asset) {
-  row.dataset.file = asset.name;
-  row.querySelector('.get').href = asset.browser_download_url;
-  row.querySelector('.size').textContent = (asset.size/1048576).toFixed(1)+' MiB';
+function showCount(row, asset) {
   if (Number.isSafeInteger(asset.download_count) && asset.download_count >= 0) {
     const count = row.querySelector('.count');
     count.textContent = new Intl.NumberFormat('fa-IR').format(asset.download_count);
     count.removeAttribute('aria-label');
   }
+}
+function fillRow(row, asset) {
+  row.dataset.file = asset.name;
+  row.querySelector('.get').href = asset.browser_download_url;
+  row.querySelector('.size').textContent = (asset.size/1048576).toFixed(1)+' MiB';
+  showCount(row, asset);
   const hash = asset.digest.slice(7);
   row.querySelector('code').textContent = hash;
   row.querySelector('.vt').href = 'https://www.virustotal.com/gui/file/'+hash;
@@ -113,4 +116,39 @@ async function windowsFile() {
 }
 // Each platform keeps its verified direct links when GitHub is unavailable.
 Promise.allSettled([androidFiles(),windowsFile()]);
+
+// Re-read only release metadata. A click, including a cancelled download,
+// never increments a counter in this page.
+const lastCheck = new Map();
+async function refreshCounts(tag, minInterval) {
+  const now = Date.now();
+  if (document.hidden || now - (lastCheck.get(tag) || 0) < minInterval) return;
+  lastCheck.set(tag, now);
+  try {
+    const release = await fetchRelease('tags/' + encodeURIComponent(tag) + '?stats=' + Math.floor(now / 15000));
+    for (const row of rows) {
+      const url = row.querySelector('.get').href;
+      const asset = release.assets.find(item => item.browser_download_url === url);
+      if (asset) showCount(row, asset);
+    }
+  } catch { /* Keep the last count when offline or rate limited. */ }
+}
+function downloadTag(link) {
+  return new URL(link.href).pathname.split('/').at(-2);
+}
+const pending = new Map();
+document.addEventListener('click', event => {
+  const link = event.target.closest('a.get, #main-download');
+  if (!link) return;
+  const tag = downloadTag(link);
+  for (const timer of pending.get(tag) || []) clearTimeout(timer);
+  pending.set(tag, [5000, 65000, 180000].map(delay =>
+    setTimeout(() => refreshCounts(tag, 15000), delay)));
+});
+function refreshVisible() {
+  const tags = new Set(rows.filter(row => !row.hidden).map(row => downloadTag(row.querySelector('.get'))));
+  for (const tag of tags) refreshCounts(tag, 60000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshVisible(); });
+window.addEventListener('pageshow', event => { if (event.persisted) refreshVisible(); });
 
