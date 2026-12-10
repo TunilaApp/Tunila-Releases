@@ -2,7 +2,7 @@
 
 # Tunila
 
-## [دانلود اندروید و ویندوز ↗](https://sevinew.github.io/Tunila-Releases/)
+## [دانلود اندروید و ویندوز ↗](https://tunilaapp.github.io/Tunila-Releases/)
 
 [حریم خصوصی](SECURITY.md) · [مجوزها](LICENSE.txt)
 
