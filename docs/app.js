@@ -1,7 +1,7 @@
 'use strict';
 
-const repository = 'https://github.com/SevinEW/Tunila-Releases';
-const api = 'https://api.github.com/repos/SevinEW/Tunila-Releases/releases';
+const repository = 'https://github.com/TunilaApp/Tunila-Releases';
+const api = 'https://api.github.com/repos/TunilaApp/Tunila-Releases/releases';
 const androidBaseline = 'v0.7.151';
 const windowsBaseline = 'v0.7.46-beta.1';
 const rows = [...document.querySelectorAll('.build')];
