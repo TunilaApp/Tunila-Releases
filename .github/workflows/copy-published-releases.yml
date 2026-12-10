@@ -1,0 +1,65 @@
+name: Copy published Tunila releases
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/copy-published-releases.yml']
+permissions:
+  contents: write
+concurrency: copy-published-tunila-releases
+jobs:
+  copy:
+    if: github.repository == 'TunilaApp/Tunila-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Copy original binaries and verify GitHub SHA-256 digests
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, subprocess, tempfile
+          source = 'SevinEW/Tunila-Releases'
+          target = os.environ['GITHUB_REPOSITORY']
+          def gh(*args, body=None):
+              return subprocess.check_output(['gh', *args], input=json.dumps(body).encode() if body is not None else None)
+          def api(path, body=None, method='GET'):
+              args = ['api', '-X', method, path]
+              if body is not None: args += ['--input', '-']
+              return json.loads(gh(*args, body=body))
+          def releases(repo):
+              pages = json.loads(gh('api', '--paginate', '--slurp', 'repos/'+repo+'/releases?per_page=100'))
+              return [r for page in pages for r in page]
+          originals = [r for r in releases(source) if not r['draft']]
+          existing = {r['tag_name']:r for r in releases(target)}
+          latest = api('repos/'+source+'/releases/latest')['tag_name']
+          for r in sorted(originals,key=lambda r:r['published_at']):
+              tag = r['tag_name']
+              assert re.fullmatch(r'v[0-9A-Za-z.-]+', tag)
+              base = 'repos/'+target+'/releases'
+              dst = existing.get(tag)
+              if dst is None:
+                  meta = {k:r[k] for k in ['tag_name','name','prerelease']}
+                  meta.update(body=(r['body'] or '').replace(source,target).replace('sevinew.github.io','tunilaapp.github.io'),draft=True)
+                  dst = api(base,meta,'POST')
+              known = {a['name']:a for a in dst['assets']}
+              with tempfile.TemporaryDirectory() as tmp:
+                  for a in r['assets']:
+                      name = a['name']
+                      assert re.fullmatch(r'[w.-]+',name) and name not in ('.','..')
+                      assert re.fullmatch('sha256:[0-9a-f]{64}',a['digest'])
+                      if name in known:
+                          assert known[name]['digest'] == a['digest'] and known[name]['size'] == a['size']
+                          continue
+                      p = pathlib.Path(tmp)/name
+                      subprocess.run(['curl','-fsSL','--retry','3','-o',str(p),a['browser_download_url']],check=True)
+                      with p.open('rb') as stream:
+                          assert 'sha256:'+hashlib.file_digest(stream,'sha256').hexdigest() == a['digest'] and p.stat().st_size == a['size']
+                      gh('release','upload',tag,str(p)+('#'+a['label'] if a['label'] else ''),'--repo',target)
+                      p.unlink()
+              endpoint = base+'/'+str(dst['id'])
+              verified = lambda assets: sorted((a['name'],a['size'],a['digest']) for a in assets)
+              assert verified(api(endpoint)['assets']) == verified(r['assets'])
+              if dst['draft']:
+                  api(endpoint,{'draft':False,'prerelease':r['prerelease'],'make_latest': 'true' if tag==latest else 'false'},'PATCH')
+              print(tag, len(r['assets']), 'verified',flush=True)
+          assert api('repos/'+target+'/releases/latest')['tag_name'] == latest
