@@ -108,6 +108,11 @@ async function windowsFile() {
     const asset=matches(release,'Tunila-Setup-'+version+'-win-x64.exe');
     if(!asset) continue;
     fillRow(row,asset);
+    document.querySelector('#pc-download').href=asset.browser_download_url;
+    document.querySelector('#pc-size').textContent=row.querySelector('.size').textContent;
+    const beta=release.prerelease || version.includes('-beta');
+    document.querySelector('#win-beta').hidden=!beta;
+    document.querySelector('#pc-beta').hidden=!beta;
     document.querySelector('#windows-label').textContent=release.prerelease||version.includes('-beta')?'ویندوز بتا':'ویندوز';
     document.querySelector('#windows-version').textContent=release.tag_name;
     document.querySelector('#windows-release').href=repository+'/releases/tag/'+release.tag_name;
@@ -138,7 +143,7 @@ function downloadTag(link) {
 }
 const pending = new Map();
 document.addEventListener('click', event => {
-  const link = event.target.closest('a.get, #main-download');
+  const link = event.target.closest('a.get, #main-download, #pc-download');
   if (!link) return;
   const tag = downloadTag(link);
   for (const timer of pending.get(tag) || []) clearTimeout(timer);
