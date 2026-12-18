@@ -19,21 +19,14 @@ concurrency:
   group: tunila-release-${{ inputs.tag || 'source' }}
   cancel-in-progress: false
 jobs:
-  inspect:
-    if: github.repository == 'TunilaApp/Tunila-Releases' && github.ref == 'refs/heads/main'
+  history:
+    if: github.repository == 'TunilaApp/Tunila-Releases' && github.ref == 'refs/heads/main' && !inputs.tag
     runs-on: windows-2025
-    timeout-minutes: 25
-    outputs:
-      rid: ${{ steps.scan.outputs.rid }}
-      stamp: ${{ steps.scan.outputs.stamp }}
+    timeout-minutes: 15
     steps:
-      - name: Scan history and draft contents without executing package code
-        id: scan
+      - name: Inspect public Git history
         shell: python
-        env:
-          SCAN_AUTH: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: |
+        run: &guard |
           """Tunila release preflight. Run on a trusted Windows builder. No target code is executed."""
           import hashlib, io, json, os, re, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
           from pathlib import Path, PurePosixPath
@@ -288,6 +281,11 @@ jobs:
                   require(p.is_file() and not p.is_symlink(),'missing or linked asset')
                   scan.file(p.name,p.read_bytes())
 
+          def git_path(name):
+              name_ok(name)
+              # Binary releases are inspected through the release path, never committed.
+              require(Path(name).suffix.lower() not in {'.exe','.msi','.dll','.apk','.aab','.apks','.aar','.zip','.7z','.tar','.gz','.rar','.jar','.cab','.xz','.bz2','.zst'},'binary in public Git history')
+
           def git_objects(scan,oids):
               ids=set()
               for oid in oids:
@@ -308,7 +306,7 @@ jobs:
                           while i<len(raw):
                               end=raw.index(b'\0',i)
                               mode,name=raw[i:end].split(b' ',1)
-                              name_ok(name.decode('utf-8'))
+                              git_path(name.decode('utf-8'))
                               require(mode not in (b'120000',b'160000'),'symlink or submodule')
                               i=end+1+len(oid)//2
                       else:
@@ -328,7 +326,7 @@ jobs:
                   for row in run(['git','ls-files','--stage','-z']).split(b'\0'):
                       if not row: continue
                       head,name=row.split(b'\t',1)
-                      name_ok(name.decode())
+                      git_path(name.decode())
                       attrs=head.split()
                       require(attrs[0] in (b'100644',b'100755'),'linked file')
                       ids.add(attrs[1].decode())
@@ -345,7 +343,7 @@ jobs:
                       return False
                   for row in run(['git','rev-list','--objects',*revisions]).splitlines():
                       oid,_,name=row.partition(b' ')
-                      if name:name_ok(name.decode())
+                      if name:git_path(name.decode())
                       ids.add(oid.decode())
               git_objects(scan,ids)
               return True
@@ -435,6 +433,7 @@ jobs:
                       require(len(blob)==a['size'] and 'sha256:'+sha(blob)==a['digest'],'asset digest mismatch')
                       scan.file(name,blob)
                   scan.finish()
+              if snapshot(tag,rid)[2]!=stamp: raise Block('draft changed during scan')
               with open(os.environ['GITHUB_OUTPUT'],'a') as out:
                   print('rid='+rid,'stamp='+stamp,sep='\n',file=out)
 
@@ -445,6 +444,24 @@ jobs:
               sys.exit('BLOCKED: '+str(e))
           except Exception as e:
               sys.exit('BLOCKED: incomplete preflight ('+type(e).__name__+')')
+  inspect:
+    if: github.repository == 'TunilaApp/Tunila-Releases' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.tag != ''
+    # GitHub only lists unpublished drafts for identities with push access.
+    permissions:
+      contents: write
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      rid: ${{ steps.scan.outputs.rid }}
+      stamp: ${{ steps.scan.outputs.stamp }}
+    steps:
+      - name: Scan history and draft contents without executing package code
+        id: scan
+        shell: python
+        env:
+          SCAN_AUTH: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: *guard
   publish:
     needs: inspect
     if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.tag != '' && needs.inspect.outputs.rid != '' && needs.inspect.outputs.stamp != ''
