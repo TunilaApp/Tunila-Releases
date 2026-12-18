@@ -1,65 +1,511 @@
-name: Copy published Tunila releases
+name: Tunila release protection
 on:
-  workflow_dispatch:
   push:
-    paths: ['.github/workflows/copy-published-releases.yml']
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Draft tag to check (leave blank to check repository only)'
+        required: false
+        type: string
+      publish:
+        description: 'Publish this exact draft only after all checks pass'
+        required: true
+        type: boolean
+        default: false
 permissions:
-  contents: write
-concurrency: copy-published-tunila-releases
+  contents: read
+concurrency:
+  group: tunila-release-${{ inputs.tag || 'source' }}
+  cancel-in-progress: false
 jobs:
-  copy:
-    if: github.repository == 'TunilaApp/Tunila-Releases'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
+  inspect:
+    if: github.repository == 'TunilaApp/Tunila-Releases' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      rid: ${{ steps.scan.outputs.rid }}
+      stamp: ${{ steps.scan.outputs.stamp }}
     steps:
-      - name: Copy original binaries and verify GitHub SHA-256 digests
+      - name: Scan history and draft contents without executing package code
+        id: scan
         shell: python
+        env:
+          SCAN_AUTH: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
-          import hashlib, json, os, pathlib, re, subprocess, tempfile
-          source = os.environ['ORIGINAL_RELEASES_REPOSITORY']
-          target = os.environ['GITHUB_REPOSITORY']
-          def gh(*args, body=None):
-              return subprocess.check_output(['gh', *args], input=json.dumps(body).encode() if body is not None else None)
-          def api(path, body=None, method='GET'):
-              args = ['api', '-X', method, path]
-              if body is not None: args += ['--input', '-']
-              return json.loads(gh(*args, body=body))
-          def releases(repo):
-              pages = json.loads(gh('api', '--paginate', '--slurp', 'repos/'+repo+'/releases?per_page=100'))
-              return [r for page in pages for r in page]
-          originals = [r for r in releases(source) if not r['draft']]
-          existing = {r['tag_name']:r for r in releases(target)}
-          latest = api('repos/'+source+'/releases/latest')['tag_name']
-          for r in sorted(originals,key=lambda r:r['published_at']):
-              tag = r['tag_name']
-              assert re.fullmatch(r'v[0-9A-Za-z.-]+', tag)
-              base = 'repos/'+target+'/releases'
-              dst = existing.get(tag)
-              if dst is None:
-                  meta = {k:r[k] for k in ['tag_name','name','prerelease']}
-                  meta.update(body=(r['body'] or '').replace(source,target).replace('tunilaapp.github.io','tunilaapp.github.io'),draft=True)
-                  dst = api(base,meta,'POST')
-              known = {a['name']:a for a in dst['assets']}
-              with tempfile.TemporaryDirectory() as tmp:
-                  for a in r['assets']:
-                      name = a['name']
-                      assert re.fullmatch(r'[A-Za-z0-9._-]+',name) and name not in ('.','..')
-                      assert re.fullmatch('sha256:[0-9a-f]{64}',a['digest'])
-                      if name in known:
-                          assert known[name]['digest'] == a['digest'] and known[name]['size'] == a['size']
-                          continue
-                      p = pathlib.Path(tmp)/name
-                      subprocess.run(['curl','-fsSL','--retry','3','-o',str(p),a['browser_download_url']],check=True)
-                      with p.open('rb') as stream:
-                          assert 'sha256:'+hashlib.file_digest(stream,'sha256').hexdigest() == a['digest'] and p.stat().st_size == a['size']
-                      gh('release','upload',tag,str(p)+('#'+a['label'] if a['label'] else ''),'--repo',target)
-                      p.unlink()
-              endpoint = base+'/'+str(dst['id'])
-              verified = lambda assets: sorted((a['name'],a['size'],a['digest']) for a in assets)
-              assert verified(api(endpoint)['assets']) == verified(r['assets'])
-              if dst['draft']:
-                  api(endpoint,{'draft':False,'prerelease':r['prerelease'],'make_latest': 'true' if tag==latest else 'false'},'PATCH')
-              print(tag, len(r['assets']), 'verified',flush=True)
-          assert api('repos/'+target+'/releases/latest')['tag_name'] == latest
+          """Tunila release preflight. Run on a trusted Windows builder. No target code is executed."""
+          import hashlib, io, json, os, re, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
+          from pathlib import Path, PurePosixPath
+
+          HOME = Path(__file__).resolve().parent
+          LEAKS = '17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c'
+          OLE = '543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f'
+          BUNDLE = bytes.fromhex('8b1202b96a612038')
+          MSI = bytes.fromhex('d0cf11e0a1b11ae1')
+          # Exact, individually reviewed lines: key length constant and public ECH test vector.
+          PUBLIC_LINES = {
+              'salamander.go':'f2106a1137ac85b0a0002ea687573e7ccbb17fcd83bfb8928a7a40e2a88560ca',
+              'client_test.go':'6e765ec4a5fdba4c392cd302191972a0ee8fe2970a334d872a3e25f777e0319a',
+          }
+          # Known Xray public fixtures and variable references, matched only by full content.
+          # Other patterns and Gitleaks still run on every one of these files.
+          XRAY_PUBLIC = {
+              '434c70037327fbd50702b34ce30de9101716d665ce1745167d1fcc3c2eacf057',
+              '8bbcec6e4652c1ffb326ed3709476670d46fccf3f9f76e611b9c2c900e0e667b',
+              '8d7f4b4e6de7ea546df6458ebfc379807f8f58ee725e579ce1c84d28b440d8fa',
+              '693e1192b9c7dd2694d5c0a19d3c0bf9454ac90a25b1906c4d69b046983dac8b',
+              '121479fd475d1403f2b9c9d9d2fdd2977219cb63fd5904572747ae03e64a2671',
+              '53628c58e2258d4deb84605bb77319e308a917ce701ff86c327f6778826fe1a2',
+              '71b8b8cbcc4f87a6effc7ba92acae5073faddccd0cc40dcca594ca79c6db9d2b',
+              'e2c9f3c36ce0196db5e7691c35bb229087b54265cf1e1e1730e51385d7ba8809',
+              '7f24486065e6fcfe7e300cdc3376d20980d9320b47d1a4b9ff6094d0b9d0289c',
+              '0b44888204572eeaf8ae8882bb19bd7ab41b5e725bbad93be69f488e9c20acae',
+              '6bfc69dce281f51d414087efda741f4f7079fa7129798852e14bc84f9bad63e0',
+              '277fc23e1f878a9b3dae9a7e0b89b4d166d173459920148f48f44b1caa1aa050',
+              'b604cf58a65964f9e93b6b8058ec5a67995af2280e6189c2e7bd3af345d29a11',
+              '68f27fa2b497f1d0b9472393ab0b4fffdd018f86af3c65d621cf7a42d8704138',
+              'db2f5d44838c75d34d7d61049d51e1372879e339f56122e97ebc2b2b527bba83',
+              'e933ca7e34bb84040475cd7860cc7f61df2a122ca239a9c9863b86db1864c445',
+              '2f6c8f251335b688c089495c8dc059f5273212d7a462411ecadd2f71719339e2',
+              'b19b1e27d7f423de78e554e4d6ae2e3df19f9bed4ce2fb6c9cc03a402c193a95',
+              'e729fb9a5e2c531074316a4e92c824bc2aef7c86f5c724242c59f4792aa72161',
+              '557bf5a7e60aff980fefbe6b9891cc88db40fb4cf2281188111848f5a09d0fbd',
+              '163b6956da12e8cf0558e8626e43c81c3cdc980c05110b26d35a9cc976a3bf06',
+              'ff34614fd058ca6fa68ddd52b84286757c9e796d4d03c3bc00aa3e00d3ae34a1',
+              '5db7920706cd1f15ae6af12923cc2f025196af77d21039de33d2c3d42fec7dc3',
+          }
+          DENY = re.compile(r'(?i)^(?:\.env(?:\..*)?|id_(?:rsa|dsa|ecdsa|ed25519)|\.netrc|\.npmrc|local\.properties|(?:key|keystore|signing)\.properties|credentials(?:\.json)?|.*\.(?:jks|pfx|keystore|p12|key|kdbx|ppk|mobileprovision|pem|ovpn|har))$')
+          PATTERNS = {
+              'private-key': rb'-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----',
+              'provider-token': rb'(?:gh[pousr]_|github_pat_|sk_live_|sk-proj-|xox[baprs]-)[\w-]{20,}|(?:AKIA|ASIA)[0-9A-Z]{16}|AIza[\w-]{35}|\b\d{8,12}:[\w-]{35}\b',
+              'authorization': rb'(?i)\b(?:bearer\s+[\w.+/=-]{18,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{16,})',
+              'url-login': rb'(?i)(?:https?|ssh|ftp|postgres(?:ql)?|mysql|redis)://[^/:\s]{1,50}:[^/\s@]{4,100}@',
+              'credential': rb"""(?i)\b(?:passw(?:or)?d|passwd|storePassword|keyPassword|api[_-]?key|client[_-]?secret|(?:access|auth|api|bot|refresh|github)[_-]?token|token|secret|private[_-]?key)["']?[ \t]*[:=][ \t]*(?:'[^'\r\n$]{5,180}'|"[^"\r\n$]{5,180}"|[A-Za-z0-9_!#@+-]{6,}(?=\s*(?:$|\r?\n)))""",
+          }
+          PATTERNS = {k:re.compile(v) for k,v in PATTERNS.items()}
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          class Block(Exception):
+              pass
+          def require(ok, reason='invalid or unsupported package'):
+              if not ok:
+                  raise Block(reason)
+          def run(cmd, **opts):
+              return subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    timeout=240,check=True,**opts).stdout
+          def checked(path, expected):
+              require(path.is_file() and sha(path.read_bytes())==expected,'scanner dependency missing or changed')
+              return path
+          def name_ok(name):
+              p=PurePosixPath(name.replace('\\','/'))
+              require(not p.is_absolute() and '..' not in p.parts and ':' not in name and '\0' not in name,'invalid path')
+              require(not any(DENY.match(x) for x in p.parts),'credential file name')
+              require(not re.search(r'(?i)(?:gh[pousr]_|github_pat_)[\w-]{20,}',name),'token in path')
+
+          def dotnet(data):
+              i=data.find(BUNDLE)
+              if i<8 or not (offset:=struct.unpack_from('<q',data,i-8)[0]):
+                  return
+              require(0<offset<len(data))
+              stream=io.BytesIO(data[offset:])
+              major,minor,n=struct.unpack('<iii',stream.read(12))
+              require(major==6 and 1<=n<=4096)
+              def string():
+                  size=0
+                  for k in range(4):
+                      b=stream.read(1)[0]
+                      size|=(b&127)<<(7*k)
+                      if b<128:
+                          require(size<=1024)
+                          return stream.read(size).decode()
+                  raise Block('invalid bundle string')
+              string()
+              stream.read(40)
+              for _ in range(n):
+                  pos,size,compressed,kind=struct.unpack('<qqqB',stream.read(25))
+                  name=string()
+                  require(0<=compressed<=256<<20 and 0<=size<=256<<20 and 0<=pos<=offset-(compressed or size))
+                  buf=data[pos:pos+(compressed or size)]
+                  if compressed:
+                      decoder=zlib.decompressobj(-15)
+                      buf=decoder.decompress(buf,size+1)
+                      require(decoder.eof and not decoder.unused_data)
+                  require(len(buf)==size)
+                  yield name,buf
+
+          def cabinet(data):
+              # Only accept flat, unique MSI identifiers before using the Windows extractor.
+              require(data[:4]==b'MSCF' and len(data)==struct.unpack_from('<I',data,8)[0])
+              pos=struct.unpack_from('<I',data,16)[0]
+              count=struct.unpack_from('<H',data,28)[0]
+              require(0<count<=8000)
+              files=[]
+              for _ in range(count):
+                  size=struct.unpack_from('<I',data,pos)[0]
+                  end=data.index(b'\0',pos+16)
+                  name=data[pos+16:end].decode()
+                  name_ok(name)
+                  files.append((name,size))
+                  pos=end+1
+              require(sum(s for _,s in files)<=600<<20)
+              require(len({n.casefold() for n,_ in files})==len(files))
+              require(all(re.fullmatch('[A-Za-z0-9_-]{1,120}',n) for n,_ in files))
+              expand=Path(os.environ['SystemRoot'])/'System32/expand.exe'
+              with tempfile.TemporaryDirectory() as folder:
+                  path=Path(folder)/'payload.cab'
+                  path.write_bytes(data)
+                  run([expand,path,'-F:*',folder])
+                  require(len(list(Path(folder).iterdir()))==len(files)+1,'incomplete cabinet')
+                  for name,size in files:
+                      p=Path(folder)/name
+                      require(p.is_file() and not p.is_symlink() and p.stat().st_size==size)
+                      yield name,p.read_bytes()
+
+          def msi_members(data):
+              wheel=checked(HOME/'olefile-0.47-py2.py3-none-any.whl',OLE)
+              sys.path.insert(0,str(wheel))
+              import olefile
+              count=0
+              with olefile.OleFileIO(io.BytesIO(data)) as msi:
+                  for path in msi.listdir():
+                      raw=msi.openstream(path).read()
+                      if raw.startswith(b'MSCF'):
+                          count+=1
+                          yield from cabinet(raw)
+                      else:
+                          yield 'installer-table',raw
+              require(count==2,'expected both installer cabinets')
+
+          PRINTABLE=bytes(x if 32<=x<127 else 10 for x in range(256))
+          def strings(data):
+              # Include narrow strings and UTF-16LE strings (CLR metadata, resources).
+              narrow=b'\n'.join(re.findall(rb'[ -~]{6,}',data.translate(PRINTABLE)))
+              wide=b'\n'.join(x[::2] for x in re.findall(rb'(?:[ -~]\x00){5,}',data))
+              return narrow+b'\n'+wide
+
+          class Scan:
+              def __init__(self,d):
+                  self.dir=Path(d)/'samples'
+                  self.dir.mkdir()
+                  self.seen=set()
+                  self.total=0
+                  self.members=0
+                  self.names={}
+              def text(self,name,data):
+                  base=PurePosixPath(name).name
+                  if base in PUBLIC_LINES:
+                      data=b'\n'.join(s for s in data.splitlines() if sha(s)!=PUBLIC_LINES[base])
+                  for rule,pattern in PATTERNS.items():
+                      if pattern.search(data):
+                          if rule=='credential' and base.endswith('.go') and sha(data) in XRAY_PUBLIC:
+                              continue
+                          raise Block(rule+' in item '+str(self.members))
+                  if data.strip():
+                      path=self.dir/(str(len(self.names))+'.txt')
+                      self.names[path.name]=name
+                      path.write_bytes(data)
+              def file(self,name,data,depth=0):
+                  name_ok(name)
+                  self.members+=1
+                  self.total+=len(data)
+                  require(depth<=7 and self.members<=40000 and self.total<=3<<30,'archive limit')
+                  ext=Path(name).suffix.lower()
+                  digest=sha(data)
+                  if (digest,ext) in self.seen:
+                      return
+                  self.seen.add((digest,ext))
+                  if ext in ('.zip','.apk','.aab','.jar','.aar','.apks') or data.startswith(b'PK\x03\x04'):
+                      with zipfile.ZipFile(io.BytesIO(data)) as z:
+                          require(0<len(z.infolist())<20000)
+                          seen=set()
+                          self.text('archive',z.comment)
+                          for info in z.infolist():
+                              name_ok(info.filename)
+                              require(info.filename not in seen and info.file_size<=256<<20 and
+                                      not info.flag_bits&1 and (info.external_attr>>28)!=10)
+                              seen.add(info.filename)
+                              self.text('metadata',info.filename.encode()+b'\n'+info.comment)
+                              if not info.is_dir():
+                                  self.file(info.filename,z.read(info),depth+1)
+                          if ext=='.apk':
+                              require({'AndroidManifest.xml','classes.dex'}<=seen,'incomplete APK')
+                          if ext=='.aab':
+                              require('base/manifest/AndroidManifest.xml' in seen,'incomplete Android bundle')
+                          if ext in ('.apk','.aab'):
+                              # Also check the signing block and any data outside ZIP entries.
+                              for rule,p in PATTERNS.items():
+                                  if rule in ('private-key','provider-token') and p.search(data):
+                                      raise Block(rule+' in Android package')
+                      return
+                  if data.startswith(MSI):
+                      for child,raw in msi_members(data):
+                          self.file(child,raw,depth+1)
+                      return
+                  if ext=='.msi':
+                      raise Block('malformed installer')
+                  if ext in ('.7z','.rar','.tar','.gz','.tgz','.bz2','.xz','.zst'):
+                      raise Block('unsupported nested archive')
+                  if data.startswith(b'MZ') and BUNDLE in data:
+                      got=False
+                      for child,raw in dotnet(data):
+                          if child=='Tunila-Setup.dll':
+                              pos=raw.find(MSI)
+                              require(pos>=4,'missing embedded MSI')
+                              size=struct.unpack_from('<I',raw,pos-4)[0]
+                              require(size>0 and pos+size<=len(raw))
+                              self.file('Tunila.Payload.msi',raw[pos:pos+size],depth+1)
+                              raw=raw[:pos]+raw[pos+size:]
+                              got=True
+                          self.file(child,raw,depth+1)
+                      if depth==0 and ext=='.exe':
+                          require(got,'unsupported Windows installer')
+                      ptr=struct.unpack_from('<q',data,data.find(BUNDLE)-8)[0]
+                      if ptr:
+                          data=data[:1024*1024]+data[ptr:]
+                  elif depth==0 and ext=='.exe':
+                      raise Block('unrecognized Windows installer')
+                  if b'\0' in data or data[:2]==b'MZ':
+                      data=strings(data)
+                  self.text(name,data)
+              def finish(self):
+                  require(self.names,'empty scan')
+                  scanner=checked(HOME/'gitleaks.exe',LEAKS)
+                  env={k:v for k,v in os.environ.items() if not k.upper().startswith('GITLEAKS_')}
+                  cmd=[scanner,'dir',self.dir,'--redact=100','--ignore-gitleaks-allow','--max-decode-depth','2',
+                       '--report-format','json','--report-path','-','--no-banner','--exit-code','9']
+                  r=subprocess.run(cmd,capture_output=True,cwd=self.dir.parent,timeout=300,env=env)
+                  if r.returncode==9:
+                      findings=json.loads(r.stdout)
+                      raise Block('scanner findings: '+str(len(findings))+'; item '+Path(findings[0]['File']).stem)
+                  require(r.returncode==0 and json.loads(r.stdout)==[],'scanner failure')
+                  print('PASS:',self.members,'items inspected,',len(self.names),'unique samples')
+
+          def inspect_files(scan,files):
+              require(files,'no files supplied')
+              for f in files:
+                  p=Path(f)
+                  require(p.is_file() and not p.is_symlink(),'missing or linked asset')
+                  scan.file(p.name,p.read_bytes())
+
+          def git_objects(scan,oids):
+              ids=set()
+              for oid in oids:
+                  require(re.fullmatch(r'[0-9a-f]{40,64}',oid),'invalid revision')
+                  ids.add(oid)
+              require(ids,'empty revision list')
+              proc=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+              try:
+                  for oid in sorted(ids):
+                      proc.stdin.write(oid.encode()+b'\n')
+                      proc.stdin.flush()
+                      obj,kind,size=proc.stdout.readline().split()
+                      require(obj.decode()==oid and int(size)<256<<20)
+                      raw=proc.stdout.read(int(size))
+                      require(len(raw)==int(size) and proc.stdout.read(1)==b'\n')
+                      if kind==b'tree':
+                          i=0
+                          while i<len(raw):
+                              end=raw.index(b'\0',i)
+                              mode,name=raw[i:end].split(b' ',1)
+                              name_ok(name.decode('utf-8'))
+                              require(mode not in (b'120000',b'160000'),'symlink or submodule')
+                              i=end+1+len(oid)//2
+                      else:
+                          require(not raw.startswith(b'version https://git-lfs.github.com/spec/'),'unscanned LFS pointer')
+                          scan.file('object',raw)
+              finally:
+                  proc.stdin.close()
+                  proc.stdout.close()
+                  proc.wait(timeout=15)
+              require(proc.returncode==0)
+
+          def git_scan(scan,mode):
+              os.environ['GIT_NO_REPLACE_OBJECTS']='1'
+              ids=set()
+              if mode=='index':
+                  ids.add(run(['git','write-tree']).strip().decode())
+                  for row in run(['git','ls-files','--stage','-z']).split(b'\0'):
+                      if not row: continue
+                      head,name=row.split(b'\t',1)
+                      name_ok(name.decode())
+                      attrs=head.split()
+                      require(attrs[0] in (b'100644',b'100755'),'linked file')
+                      ids.add(attrs[1].decode())
+              else:
+                  revisions=['--all'] if mode=='history' else []
+                  if mode=='push':
+                      for line in sys.stdin:
+                          local,oid,remote,old=line.split()
+                          if set(oid)=={'0'}: continue
+                          require(re.fullmatch('[0-9a-f]{40,64}',oid))
+                          scan.text('reference',remote.encode())
+                          revisions.append(oid)
+                  if not revisions:
+                      return False
+                  for row in run(['git','rev-list','--objects',*revisions]).splitlines():
+                      oid,_,name=row.partition(b' ')
+                      if name:name_ok(name.decode())
+                      ids.add(oid.decode())
+              git_objects(scan,ids)
+              return True
+
+          def main(args):
+              with tempfile.TemporaryDirectory(prefix='tunila-check-') as d:
+                  scan=Scan(d)
+                  if args[0]=='files':
+                      inspect_files(scan,args[1:])
+                  elif args[0] in ('index','push','history'):
+                      if not git_scan(scan,args[0]): return
+                  else:
+                      raise Block('unknown action')
+                  scan.finish()
+
+
+          import urllib.request, urllib.parse
+          REPO='TunilaApp/Tunila-Releases'
+          BASE='https://api.github.com/repos/'+REPO
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if not newurl.startswith('https://'):
+                      raise ValueError()
+                  follow=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if follow: follow.remove_header('Authorization')
+                  return follow
+
+          def api(path, binary=False, publish=False):
+              headers={'Accept':'application/octet-stream' if binary else 'application/vnd.github+json',
+                       'Authorization':'Bearer '+auth}
+              request=urllib.request.Request(BASE+path,headers=headers,method='PATCH' if publish else 'GET',
+                                             data=b'{"draft":false}' if publish else None)
+              with urllib.request.build_opener(SafeRedirect()).open(request,timeout=90) as r:
+                  if binary: return r.read((300<<20)+1)
+                  return json.load(r)
+          def snapshot(tag, rid=None):
+              if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-beta\.[0-9]+)?',tag): raise ValueError()
+              if not rid:
+                  matches=[r for r in api('/releases?per_page=100') if r['tag_name']==tag and r['draft']]
+                  if len(matches)!=1: raise ValueError()
+                  rid=str(matches[0]['id'])
+              if not rid.isdecimal(): raise ValueError()
+              release=api('/releases/'+rid)
+              if release['tag_name']!=tag or not release['draft']: raise ValueError()
+              assets=release['assets']
+              if not 1<=len(assets)<=20: raise ValueError()
+              if not any(a['name'].lower().endswith(('.exe','.apk','.aab')) for a in assets): raise ValueError()
+              if len({a['name'].lower() for a in assets})!=len(assets): raise ValueError()
+              fields=['id','name','body','target_commitish','tag_name','draft','prerelease','updated_at']
+              identity=[release[k] for k in fields]+[[a[k] for k in ('id','name','label','digest','size','state','updated_at')] for a in assets]
+              return rid,release,hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+
+          def prepare():
+              exe=HOME/'gitleaks.exe'
+              wheel=HOME/'olefile-0.47-py2.py3-none-any.whl'
+              for file,url,expected in [
+                  (exe,'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip','d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e'),
+                  (wheel,'https://files.pythonhosted.org/packages/17/d3/b64c356a907242d719fc668b71befd73324e47ab46c8ebbbede252c154b2/olefile-0.47-py2.py3-none-any.whl',OLE)]:
+                  with urllib.request.urlopen(url,timeout=60) as r: b=r.read()
+                  require(sha(b)==expected,'dependency integrity')
+                  if file==exe:
+                      b=zipfile.ZipFile(io.BytesIO(b)).read('gitleaks.exe')
+                      require(sha(b)==LEAKS)
+                  file.write_bytes(b)
+
+          def preflight(tag):
+              prepare()
+              with tempfile.TemporaryDirectory() as d:
+                  repo=Path(d)/'source.git'
+                  run(['git','clone','--mirror','https://github.com/'+REPO+'.git',repo])
+                  before=Path.cwd()
+                  try:
+                      os.chdir(repo)
+                      main(['history'])
+                  finally: os.chdir(before)
+              if not tag: return
+              rid,release,stamp=snapshot(tag)
+              with tempfile.TemporaryDirectory() as d:
+                  scan=Scan(d)
+                  scan.text('release','\n'.join(release[k] or '' for k in ('body','name','target_commitish')).encode())
+                  for a in release['assets']:
+                      name=a['name']
+                      require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*\.(apk|aab|exe|md|html|txt|zip|json)',name,re.I))
+                      require(a['state']=='uploaded' and 0<a['size']<=300<<20)
+                      scan.text('label',(name+'\n'+(a['label'] or '')).encode())
+                      blob=api('/releases/assets/'+str(a['id']),binary=True)
+                      require(len(blob)==a['size'] and 'sha256:'+sha(blob)==a['digest'],'asset digest mismatch')
+                      scan.file(name,blob)
+                  scan.finish()
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+                  print('rid='+rid,'stamp='+stamp,sep='\n',file=out)
+
+          auth=os.environ.pop('SCAN_AUTH','')
+          try:
+              preflight(os.environ.get('TAG',''))
+          except Block as e:
+              sys.exit('BLOCKED: '+str(e))
+          except Exception as e:
+              sys.exit('BLOCKED: incomplete preflight ('+type(e).__name__+')')
+  publish:
+    needs: inspect
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && inputs.tag != '' && needs.inspect.outputs.rid != '' && needs.inspect.outputs.stamp != ''
+    runs-on: windows-2025
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the draft identity again and publish
+        shell: python
+        env:
+          PUBLISH_AUTH: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RID: ${{ needs.inspect.outputs.rid }}
+          STAMP: ${{ needs.inspect.outputs.stamp }}
+        run: |
+          import os, hashlib, json, re, sys
+
+          import urllib.request, urllib.parse
+          REPO='TunilaApp/Tunila-Releases'
+          BASE='https://api.github.com/repos/'+REPO
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if not newurl.startswith('https://'):
+                      raise ValueError()
+                  follow=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if follow: follow.remove_header('Authorization')
+                  return follow
+
+          def api(path, binary=False, publish=False):
+              headers={'Accept':'application/octet-stream' if binary else 'application/vnd.github+json',
+                       'Authorization':'Bearer '+auth}
+              request=urllib.request.Request(BASE+path,headers=headers,method='PATCH' if publish else 'GET',
+                                             data=b'{"draft":false}' if publish else None)
+              with urllib.request.build_opener(SafeRedirect()).open(request,timeout=90) as r:
+                  if binary: return r.read((300<<20)+1)
+                  return json.load(r)
+          def snapshot(tag, rid=None):
+              if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-beta\.[0-9]+)?',tag): raise ValueError()
+              if not rid:
+                  matches=[r for r in api('/releases?per_page=100') if r['tag_name']==tag and r['draft']]
+                  if len(matches)!=1: raise ValueError()
+                  rid=str(matches[0]['id'])
+              if not rid.isdecimal(): raise ValueError()
+              release=api('/releases/'+rid)
+              if release['tag_name']!=tag or not release['draft']: raise ValueError()
+              assets=release['assets']
+              if not 1<=len(assets)<=20: raise ValueError()
+              if not any(a['name'].lower().endswith(('.exe','.apk','.aab')) for a in assets): raise ValueError()
+              if len({a['name'].lower() for a in assets})!=len(assets): raise ValueError()
+              fields=['id','name','body','target_commitish','tag_name','draft','prerelease','updated_at']
+              identity=[release[k] for k in fields]+[[a[k] for k in ('id','name','label','digest','size','state','updated_at')] for a in assets]
+              return rid,release,hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+
+          auth=os.environ.pop('PUBLISH_AUTH')
+          try:
+              rid,release,stamp=snapshot(os.environ['TAG'],os.environ['RID'])
+              if not os.environ['RID'] or stamp!=os.environ['STAMP']:
+                  sys.exit('BLOCKED: draft changed after scan')
+              if api('/releases/'+rid,publish=True)['draft']:
+                  sys.exit('Draft still unpublished')
+              print('Published verified draft')
+          except Exception as e:
+              sys.exit('Publication failed: '+type(e).__name__)
