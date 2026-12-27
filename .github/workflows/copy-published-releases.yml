@@ -260,6 +260,10 @@ jobs:
                       raise Block('unrecognized Windows installer')
                   if b'\0' in data or data[:2]==b'MZ':
                       data=strings(data)
+                  # Go module replacements may retain absolute home paths even with -trimpath.
+                  if ext in ('.so','.dex','.exe','.dll','.pdb','.dylib','.class','.wasm') or data.startswith(b'\x7fELF'):
+                      require(not re.search(rb'(?i)(?:[a-z]:[\\/]+users[\\/]+|/users/|/home/)[^/\\\r\n]{1,128}[\\/]',data),
+                              'user home path in build artifact')
                   self.text(name,data)
               def finish(self):
                   require(self.names,'empty scan')
@@ -301,6 +305,13 @@ jobs:
                       require(obj.decode()==oid and int(size)<256<<20)
                       raw=proc.stdout.read(int(size))
                       require(len(raw)==int(size) and proc.stdout.read(1)==b'\n')
+                      if kind in (b'commit',b'tag'):
+                          header=raw.partition(b'\n\n')[0]
+                          fields=(b'author',b'committer') if kind==b'commit' else (b'tagger',)
+                          for key in fields:
+                              lines=[row for row in header.split(b'\n') if row.startswith(key+b' ')]
+                              require(len(lines)==1 and re.fullmatch(rb'[^<>\n]+<(?:[^<>@\s]+@users\.noreply\.github\.com|noreply@github\.com)> \d+ [+-]\d{4}',lines[0],re.I),
+                                      'non-private identity in Git history')
                       if kind==b'tree':
                           i=0
                           while i<len(raw):
@@ -322,6 +333,9 @@ jobs:
               os.environ['GIT_NO_REPLACE_OBJECTS']='1'
               ids=set()
               if mode=='index':
+                  for field in ('GIT_AUTHOR_IDENT','GIT_COMMITTER_IDENT'):
+                      require(re.search(rb'<(?:[^<>@\s]+@users\.noreply\.github\.com|noreply@github\.com)> \d+ [+-]\d{4}\s*$',run(['git','var',field]),re.I),
+                              'use GitHub noreply for release commits')
                   ids.add(run(['git','write-tree']).strip().decode())
                   for row in run(['git','ls-files','--stage','-z']).split(b'\0'):
                       if not row: continue
