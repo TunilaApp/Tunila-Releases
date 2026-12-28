@@ -6,7 +6,7 @@
 
 لینک اشتراک یا کانفیگ خودتان را اضافه کنید، پینگ سرورها را بسنجید و سرور دلخواهتان را انتخاب کنید.
 
-## [دانلود اندروید (Universal)](https://tunilaapp.com/download) · [دانلود ویندوز x64](https://tunilaapp.com/download/windows)
+## [دانلود اندروید (Universal)](https://github.com/TunilaApp/Tunila-Releases/releases/download/last/Tunila-universal.apk) · [دانلود ویندوز x64](https://github.com/TunilaApp/Tunila-Releases/releases/download/last/Tunila-win-x64.exe)
 
 [آخرین نسخه‌ها و لینک‌های ثابت (last)](https://github.com/TunilaApp/Tunila-Releases/tree/main/last) · [راهنمای نصب](https://tunilaapp.com/) · [آخرین انتشار در گیت‌هاب](https://github.com/TunilaApp/Tunila-Releases/releases/latest)
 
