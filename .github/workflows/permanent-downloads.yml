@@ -1,0 +1,163 @@
+name: Sync permanent downloads
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/permanent-downloads.yml']
+  release:
+    types: [published, released]
+  workflow_run:
+    workflows: [Tunila release protection]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tunila-permanent-downloads
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: >-
+      github.repository == 'TunilaApp/Tunila-Releases' &&
+      ((github.event_name == 'release' && github.event.release.tag_name != 'last') ||
+      (github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Mirror verified published binaries to last
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import hashlib, json, os, re, urllib.request as http, urllib.parse as url
+          repo = 'TunilaApp/Tunila-Releases'
+          base = 'https://api.github.com/repos/' + repo + '/releases'
+          downloads = 'https://github.com/' + repo + '/releases/download/'
+          auth = os.environ.pop('GH_TOKEN')
+
+          def check(ok, message):
+              if not ok:
+                  raise RuntimeError(message)
+
+          def api(path, method='GET', data=None, upload=False):
+              endpoint = base.replace('api.github.com', 'uploads.github.com') if upload else base
+              body = data if upload or data is None else json.dumps(data).encode()
+              req = http.Request(endpoint + path, data=body, method=method)
+              req.add_unredirected_header('Authorization', 'Bearer ' + auth)
+              req.add_header('Content-Type', 'application/octet-stream' if upload else 'application/json')
+              with http.urlopen(req, timeout=150) as response:
+                  return json.load(response) if response.status != 204 else None
+
+          def rank(tag):
+              m = re.fullmatch(r'v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?', tag)
+              if not m:
+                  return ()
+              return (*map(int, m.groups()[:3]), int(m[4] is None), int(m[4] or 0))
+
+          def select(releases):
+              targets = {}
+              for r in sorted(releases, key=lambda item: rank(item['tag_name']), reverse=True):
+                  tag = r['tag_name']
+                  if r['draft'] or not rank(tag):
+                      continue
+                  assets = {a['name']:a for a in r['assets'] if a['state'] == 'uploaded'}
+                  def add(name, source):
+                      a = assets[source]
+                      check(a['browser_download_url'] == downloads + tag + '/' + source, 'Unexpected origin')
+                      check(re.fullmatch(r'sha256:[0-9a-f]{64}', a['digest'] or '') and 0 < a['size'] <= 512*1024**2, 'Invalid source')
+                      targets[name] = (tag, a)
+                  stem = 'Tunila-' + tag[1:] + '-android-'
+                  kinds = ['universal', 'arm64', 'armv7', 'x86_64']
+                  if 'Tunila-universal.apk' not in targets and not r['prerelease'] and '-' not in tag and all(stem+k+'.apk' in assets for k in kinds):
+                      for k in kinds:
+                          add('Tunila-'+k+'.apk', stem+k+'.apk')
+                  win = 'Tunila-Setup-' + tag[1:] + '-win-x64.exe'
+                  if 'Tunila-win-x64.exe' not in targets and win in assets and (not r['prerelease'] or '-beta.' in tag):
+                      add('Tunila-win-x64.exe', win)
+              check(len(targets) == 5, 'Missing release family')
+              return targets
+
+          def sync():
+              releases = []
+              for page in range(1, 11):
+                  batch = api('?per_page=100&page='+str(page))
+                  releases.extend(batch)
+                  if len(batch) < 100:
+                      break
+              else:
+                  raise RuntimeError('Incomplete release listing')
+              targets = select(releases)
+              android = targets['Tunila-universal.apk'][0]
+              windows = targets['Tunila-win-x64.exe'][0]
+              title = 'Tunila · Permanent downloads'
+              notes = 'Android **'+android+'** · Windows x64 **'+windows+'**\n\n'
+              notes += 'Stable links to the latest published files. The pre-release label keeps this mirror separate from app updates.\n\n'
+              notes += '\n'.join('- ['+n+']('+downloads+'last/'+n+') · ['+v+']('+downloads.replace('/download/', '/tag/')+v+')' for n,(v,a) in targets.items())
+              matches = [r for r in releases if r['tag_name']=='last']
+              check(len(matches)<=1, 'Ambiguous mirror')
+              if matches:
+                  mirror = matches[0]
+                  check(mirror['name']==title and mirror['prerelease'] and not mirror.get('immutable'), 'Unexpected mirror settings')
+              else:
+                  mirror = api('', 'POST', dict(tag_name='last', target_commitish='main', name=title, body=notes, draft=True, prerelease=True, make_latest='false'))
+              path = '/' + str(mirror['id'])
+              def get():
+                  return {a['name']:a for a in api(path+'/assets?per_page=100')}
+              def asset_path(a):
+                  return '/assets/'+str(a['id'])
+              def rename(a, name):
+                  return api(asset_path(a), 'PATCH', {'name':name})
+              def same(a, src):
+                  return a and a['state']=='uploaded' and a['digest']==src['digest'] and a['size']==src['size']
+              items = get()
+              pending = {}
+              for name, (tag, src) in targets.items():
+                  current = items.get(name)
+                  backup = 'previous-'+name
+                  if not current and backup in items:
+                      current = items[name] = rename(items.pop(backup), name)
+                  if current:
+                      check(rank(current.get('label') or '') and rank(current['label'])<=rank(tag), 'Refusing downgrade')
+                  if same(current, src):
+                      if current['label'] != tag:
+                          api(asset_path(current), 'PATCH', {'label':tag})
+                      continue
+                  temp = 'incoming-'+name
+                  staged = items.get(temp)
+                  if not same(staged, src) or staged['label'] != tag:
+                      if staged:
+                          api(asset_path(staged), 'DELETE')
+                      with http.urlopen(src['browser_download_url'], timeout=150) as response:
+                          data = response.read(src['size']+1)
+                      check(len(data)==src['size'] and 'sha256:'+hashlib.sha256(data).hexdigest()==src['digest'], 'Source mismatch')
+                      staged = api(path+'/assets?'+url.urlencode(dict(name=temp,label=tag)), 'POST', data, True)
+                      del data
+                  check(same(staged, src), 'Staging mismatch')
+                  pending[name] = staged
+              for name, staged in pending.items():
+                  backup = 'previous-'+name
+                  if backup in items:
+                      api(asset_path(items[backup]), 'DELETE')
+                  old = items.get(name)
+                  if old:
+                      rename(old, backup)
+                  try:
+                      rename(staged, name)
+                  except Exception:
+                      if old and name not in get():
+                          rename(old, name)
+                      raise
+              final = get()
+              for name, (tag, src) in targets.items():
+                  check(same(final.get(name), src) and final[name]['label']==tag, 'Mirror mismatch')
+                  print(name, tag, src['digest'])
+              for name in targets:
+                  if 'previous-'+name in final:
+                      api(asset_path(final['previous-'+name]), 'DELETE')
+              if mirror['draft'] or mirror['body'] != notes:
+                  api(path, 'PATCH', dict(body=notes, draft=False, prerelease=True, make_latest='false'))
+
+          sync()
